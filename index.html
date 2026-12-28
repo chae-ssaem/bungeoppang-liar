@@ -90,7 +90,7 @@ button.chip:hover{border-color:#d98f2c}
 .tl{font-family:var(--big);font-size:19px;line-height:1;background:rgba(255,250,240,.94);border-radius:11px;padding:10px 14px 12px;box-shadow:0 4px 0 #d9b98c}
 .sheet{position:absolute;left:50%;top:580px;transform:translate(-50%,-50%);width:1000px;max-height:500px;background:#fffaf0;border-radius:26px;box-shadow:0 0 0 7px var(--wood),0 0 0 11px #f3c88c,0 24px 40px rgba(40,15,0,.45);padding:28px 34px;overflow:auto}
 .sheet h2{font-family:var(--big);font-weight:400;font-size:32px;margin-bottom:14px;line-height:1.2}
-.sheet .nm{font-size:27px;background:#fff1d3}
+.sheet .nm{font-size:27px}
 /* ---- overlay reveal ---- */
 .ov{position:fixed;inset:0;z-index:20;background:rgba(58,28,10,.72);display:flex;align-items:center;justify-content:center;animation:fade .25s}
 @keyframes fade{from{opacity:0}}
@@ -244,7 +244,7 @@ button.chip:hover{border-color:#d98f2c}
 /* clocks */
 .clocks{display:flex;justify-content:center;gap:54px}.sc.w .clocks{position:absolute;left:350px;top:292px;width:1010px}
 .ck{display:flex;flex-direction:column;align-items:center;gap:6px}.face3{position:relative;width:286px}.face3 img{width:100%;display:block;filter:drop-shadow(0 12px 9px rgba(80,35,5,.32))}.face3 b{position:absolute;left:50%;top:55.5%;transform:translate(-50%,-50%);font-family:var(--big);font-weight:400;font-size:58px;line-height:1;white-space:nowrap;color:#4a2614}.face3 b.sm{font-size:39px}
-.dial{display:flex;align-items:center;gap:12px}.dial .ntag{font-size:25px;padding:8px 12px 10px}
+.dial{display:flex;align-items:center;gap:12px}.dial .ntag{font-size:25px;padding:8px 22px 10px}
 .sc.p .clocks{flex-direction:column;gap:6px}.sc.p .ck{flex-direction:row;justify-content:center;gap:12px}.sc.p .face3{width:118px}.sc.p .face3 b{font-size:25px}.sc.p .face3 b.sm{font-size:16px}.sc.p .dial .ntag{font-size:19px;min-width:118px;text-align:center}.sc.p .rd{width:44px;height:44px;font-size:27px}
 /* memo paper */
 .memo{position:relative;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(120,160,190,.28) 46px 48px),linear-gradient(170deg,#fffdf4,#f8edd6);padding:46px 40px 34px;box-shadow:0 16px 22px rgba(70,30,5,.36);rotate:-.7deg;text-align:center}
@@ -293,6 +293,14 @@ button.chip:hover{border-color:#d98f2c}
 .step b.big{font-size:24px}
 @media (max-width:560px){.card{padding:38px 18px 32px}.card h2{font-size:28px}.pks1{font-size:25px;padding:15px 18px 18px}.minis{width:170px}.minis img{width:36px;height:27px;margin:0 -8px}.cnt{gap:10px}.cnt b{font-size:22px;min-width:92px}}
 @media (max-height:480px) and (min-aspect-ratio:1/1){.modal{padding:6px}.modal .card{padding:26px 30px 24px}.card h2{font-size:26px;padding-bottom:8px;margin-bottom:10px}}
+/* 이름표: '처음으로' 버튼과 같은 나무 조각 */
+.tag:not(.homebtn),.ntag,.nm,.ff b{--n:9px;--r:2.3px;color:#54290f;text-shadow:0 1px 0 rgba(255,235,200,.65);background:radial-gradient(circle at var(--n) 50%,#7c4a25 0 var(--r),transparent calc(var(--r) + .8px)),radial-gradient(circle at calc(100% - var(--n)) 50%,#7c4a25 0 var(--r),transparent calc(var(--r) + .8px)),repeating-linear-gradient(178deg,rgba(120,65,20,.13) 0 2px,transparent 2px 8px),linear-gradient(#f3c98f,#dea160);box-shadow:inset 0 2px 0 rgba(255,240,210,.7),inset 0 -3px 0 rgba(130,75,30,.28),0 4px 0 #9a6335,0 9px 12px rgba(40,15,0,.35)}
+.tag:not(.homebtn){padding-left:25px;padding-right:25px}.g8 .tag:not(.homebtn){--n:7px;--r:1.9px;padding-left:18px;padding-right:18px}
+.tag.ed:not(.homebtn){padding-left:18px;padding-right:18px}
+.ntag,.ff b{padding-left:24px;padding-right:24px}
+.nm{--n:7px;--r:1.7px;padding-left:15px;padding-right:15px;box-shadow:inset 0 2px 0 rgba(255,240,210,.7),0 3px 0 #9a6335}.g8 .nm{--n:5px;--r:1.4px;padding-left:11px;padding-right:11px}
+.tag.hot:not(.homebtn){background:radial-gradient(circle at var(--n) 50%,#7c4a25 0 var(--r),transparent calc(var(--r) + .8px)),radial-gradient(circle at calc(100% - var(--n)) 50%,#7c4a25 0 var(--r),transparent calc(var(--r) + .8px)),repeating-linear-gradient(178deg,rgba(150,90,10,.12) 0 2px,transparent 2px 8px),linear-gradient(#ffeda6,#ffd05e);box-shadow:inset 0 2px 0 rgba(255,255,235,.8),inset 0 -3px 0 rgba(150,95,20,.25),0 4px 0 #a86f24,0 0 0 4px rgba(255,236,160,.55),0 9px 12px rgba(40,15,0,.35)}
+.tag i{text-shadow:none;box-shadow:0 0 0 2px #fff1d6}.tag.ed input::placeholder,.tile .tag input::placeholder{color:#7a4d29;opacity:1}
 </style></head><body><div id="app"></div>
 <script>//---------------------------------------------------------------------
 //
