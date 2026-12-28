@@ -53,7 +53,9 @@ button.chip:hover{border-color:#d98f2c}
 .ok{color:#3f8a4c}.bad{color:#c43c2b}
 /* ---- board stage ---- */
 #stage{position:fixed;left:0;top:0;width:1580px;height:889px;transform-origin:0 0;overflow:hidden;background:50% 0/2480px 1240px no-repeat}
-#core{position:absolute;left:calc(50% - 790px);top:0;width:1580px;height:100%}
+/* 그림보다 긴 화면에서는 나무판을 같은 색과 같은 간격 규칙으로 이어 그립니다. */
+#stage::before{content:'';position:absolute;left:0;right:0;top:1240px;bottom:0;pointer-events:none;background:linear-gradient(180deg,transparent 0,transparent 16.7px,#dcb468 18.3px 22.9px,transparent 24.7px,transparent 177.4px,#dcb468 179.0px 184.0px,transparent 185.8px,transparent 359.9px,#dcb468 361.5px 366.9px,transparent 368.7px,transparent 568.5px,#dcb468 570.1px 576.1px,transparent 577.9px,transparent 809.7px,#dcb468 811.3px 817.9px,transparent 819.7px,transparent 1091.5px,#dcb468 1093.1px 1100.3px,transparent 1102.1px,transparent 1425.1px,#dcb468 1426.7px 1434.7px,transparent 1436.5px,transparent 1826.3px,#dcb468 1827.9px 1836.9px,transparent 1838.7px,transparent 2317.9px,#dcb468 2319.5px 2329.9px,transparent 2331.7px) 0 0/100% 2700px no-repeat,linear-gradient(90deg,#f0daa2,#efd9a0)}
+#core{position:absolute;left:calc(50% - 790px);top:0;width:1580px;height:min(100%,1240px)}
 .lay{position:absolute;left:.13px;top:0;width:1580px;height:889px;background-size:1580px 889px}
 .fishlay{transition:opacity .5s}
 .abs{position:absolute}
@@ -2651,7 +2653,7 @@ function clear(){loops.forEach(clearInterval);loops=[];stopAll();stopAll=()=>{};
 /* ---- stage ---- */
 // 그림은 2480×1240까지 그려 두고, 가운데 1580×889(#core)는 언제나 다 보이게 하면서 남는 옆과 아래를 가게 그림으로 채웁니다.
 const vp=document.createElement('div');vp.style.cssText='position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1';document.body.append(vp);let geo=null;
-function fit(){const s=$('#stage');if(!s)return;const w=vp.clientWidth||innerWidth,h=vp.clientHeight||innerHeight;if(!(typing()&&geo&&geo[0]===w))geo=[w,h];const[a,b]=geo,k=Math.min(a/1580,b/889),W=Math.min(2480,Math.ceil(a/k)+1),H=Math.min(1240,Math.ceil(b/k)+1);s.style.width=W+'px';s.style.height=H+'px';s.style.left=Math.max(0,(a-W*k)/2)+'px';s.style.transform=`scale(${k})`;s.style.setProperty('--dy',Math.max(0,b/k-889)+'px')}
+function fit(){const s=$('#stage');if(!s)return;const w=vp.clientWidth||innerWidth,h=vp.clientHeight||innerHeight;if(!(typing()&&geo&&geo[0]===w))geo=[w,h];const[a,b]=geo,k=Math.min(a/1580,b/889),W=Math.min(2480,Math.ceil(a/k)+1),H=Math.ceil(b/k)+1;s.style.width=W+'px';s.style.height=H+'px';s.style.left=Math.max(0,(a-W*k)/2)+'px';s.style.transform=`scale(${k})`;s.style.setProperty('--dy',Math.max(0,b/k-889)+'px')}
 new ResizeObserver(()=>fit()).observe(vp);addEventListener('focusout',()=>setTimeout(fit,60));
 const poly=(n,i)=>'polygon('+CELLS[n][i].poly.map(([x,y])=>`${x}px ${y}px`).join(',')+')';
 const steam='<div class=steam style="left:380px;top:240px;width:230px;height:180px"></div><div class=steam style="left:740px;top:220px;width:280px;height:220px;animation-delay:-2s"></div><div class=steam style="left:1080px;top:250px;width:230px;height:180px;animation-delay:-4s"></div>';
